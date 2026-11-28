@@ -62,8 +62,8 @@ static void MX_TIM2_Init(void);
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef*htim)
 {if(htim->Instance==TIM2){    
 	now++;
-	if(HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_5)==keynow){last=now;};
-		if(now-last>=20u&&keynow!=HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_5)){keynow=HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_5);last=now;};};}
+	if(HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_5)==keynow){last=now;}
+	else		if(now-last>=20u){keynow=HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_5);last=now;};};}
 		
 /* USER CODE END 0 */
 
@@ -110,10 +110,13 @@ if (HAL_TIM_Base_Start_IT(&htim2)
   while (1)
   {
 		if(keylast==1&&keynow==0){t1=now;keylast=keynow;};
-		if(keylast==0&&keynow==1&&now-t1<1000u){XX=0;keylast=keynow;HAL_GPIO_TogglePin(GPIOA,GPIO_PIN_0);};
-		if(now-t1>=1000u&&keylast==0&&keynow==1&&XX==0){XX=1;keylast=keynow;};
-		if(now-t1>=1000u&&keylast==0&&keynow==1&&XX==1){XX=0;keylast=keynow;};
-		if(XX==1&&now-tick>=250u){tick=now;HAL_GPIO_TogglePin(GPIOA,GPIO_PIN_0);};
+		if(keylast==0&&keynow==1){
+		if(now-t1>1000u){XX=!XX;tick=now;if(XX==0){HAL_GPIO_WritePin(GPIOA,GPIO_PIN_0,GPIO_PIN_RESET);};}
+		else{if(XX==0){HAL_GPIO_TogglePin(GPIOA,GPIO_PIN_0);};
+		};keylast=keynow;};
+		if(XX==1&&now-tick>=200u){tick=now;HAL_GPIO_TogglePin(GPIOA,GPIO_PIN_0);};
+		
+		
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

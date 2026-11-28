@@ -45,7 +45,7 @@ TIM_HandleTypeDef htim2;
 
 /* USER CODE BEGIN PV */
 uint32_t now=0,last1=0,last2=0;
-int16_t add2=1,percent2=5u,add1=1,percent1=5u;
+int16_t add2=1,percent2=0u,add1=1,percent1=5u;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -108,7 +108,7 @@ HAL_TIM_PWM_Start(&htim2,TIM_CHANNEL_1);
 		percent2=percent2+add2;
 		if(percent2==0u||percent2==100u){add2=-add2;};
 		if(percent2>100u){percent2=100u;};
-		uint32_t ccr2=(1000u*percent2)/100u;
+		uint32_t ccr2=(1000u*percent2)/100u; 
 		__HAL_TIM_SET_COMPARE(&htim2,TIM_CHANNEL_1,ccr2);}
 		if(now-last1>=30u){last1=last1+30u;
 			if(percent1<=5u){percent1=5u;};  
